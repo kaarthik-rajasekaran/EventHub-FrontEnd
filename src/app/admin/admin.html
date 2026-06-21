@@ -1,0 +1,271 @@
+<div
+  *ngIf="loading"
+  class="loading-container">
+
+  <div class="loader"></div>
+
+  <h2>
+    Loading Dashboard...
+  </h2>
+
+</div>
+
+<div *ngIf="!loading">
+
+  <h1 class="dashboard-title">
+    Admin Dashboard
+  </h1>
+
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <h3>{{ stats.users }}</h3>
+      <p>Users</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>{{ stats.events }}</h3>
+      <p>Events</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>{{ stats.bookings }}</h3>
+      <p>Bookings</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>{{ stats.ticketsSold }}</h3>
+      <p>Tickets Sold</p>
+    </div>
+
+    <div class="stat-card popular-event-card">
+
+      <h3>🏆</h3>
+
+      <p>Popular Event</p>
+
+      <span class="popular-event-text">
+        {{ stats.mostPopularEvent || 'No Events Yet' }}
+      </span>
+
+    </div>
+
+  </div>
+
+  <div
+    id="manage-events-form"
+    class="form-card">
+
+    <h2>
+
+      {{ editingId === null
+      ? 'Create New Event'
+      : 'Edit Event' }}
+
+    </h2>
+
+    <div class="form-section">
+
+      <input
+        type="text"
+        placeholder="Title"
+        [(ngModel)]="title">
+
+      <input
+        type="text"
+        placeholder="Description"
+        [(ngModel)]="description">
+
+      <input
+        type="text"
+        placeholder="Venue"
+        [(ngModel)]="venue">
+
+      <input
+        type="date"
+        [(ngModel)]="eventDate">
+
+      <input
+        type="number"
+        placeholder="Ticket Capacity"
+        [(ngModel)]="capacity">
+
+      <input
+        type="number"
+        placeholder="Available Tickets"
+        [(ngModel)]="availableTickets">
+
+      <input
+        type="number"
+        placeholder="Price (Credits)"
+        [(ngModel)]="price">
+
+      <input
+        type="file"
+        accept="image/*"
+        (change)="onImageSelected($event)">
+
+      <div *ngIf="uploadingImage">
+        Uploading image...
+      </div>
+
+      <img
+        *ngIf="imageUrl"
+        [src]="imageUrl"
+        class="preview-image">
+
+      <button
+        *ngIf="editingId === null"
+        [disabled]="creating || uploadingImage"
+        (click)="createEvent()">
+
+        {{
+          creating
+            ? 'Creating Event...'
+            : 'Create Event'
+        }}
+
+      </button>
+
+      <button
+        *ngIf="editingId !== null"
+        [disabled]="updating || uploadingImage"
+        (click)="updateEvent()">
+
+        {{
+          updating
+            ? 'Saving Changes...'
+            : 'Save Changes'
+        }}
+
+      </button>
+
+      <button
+        *ngIf="editingId !== null"
+        class="cancel-edit-btn"
+        (click)="cancelEdit()">
+
+        Cancel
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <h2>
+    Existing Events
+  </h2>
+
+  <div
+    *ngIf="events.length === 0"
+    class="empty-state">
+
+    <h3>No Events Created Yet</h3>
+
+  </div>
+
+  <div
+    *ngIf="events.length > 0"
+    class="events-container">
+
+    <div
+      class="event-card"
+      *ngFor="let event of events">
+
+      <img
+        *ngIf="event.imageUrl"
+        [src]="event.imageUrl"
+        class="admin-image">
+
+      <h4>{{ event.title }}</h4>
+
+      <p>{{ event.description }}</p>
+
+      <p>📍 {{ event.venue }}</p>
+
+      <p>
+        🎟
+        {{ event.availableTickets }}
+        /
+        {{ event.capacity }}
+      </p>
+
+      <p>
+        💰 {{ event.price }} Credits
+      </p>
+
+      <button
+        (click)="editEvent(event)">
+
+        Edit
+
+      </button>
+
+      <button
+        class="delete-btn"
+        [disabled]="deleting"
+        (click)="deleteEvent(event.id)">
+
+        {{
+          deleting
+            ? 'Deleting...'
+            : 'Delete'
+        }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <h2 style="margin-top: 60px;">
+    Manage Users
+  </h2>
+
+  <div
+    *ngIf="users.length === 0"
+    class="empty-state">
+
+    <h3>No Users Found</h3>
+
+  </div>
+
+  <div
+    *ngIf="users.length > 0"
+    class="events-container">
+
+    <div
+      class="event-card"
+      *ngFor="let user of users">
+
+      <h4>{{ user.name }}</h4>
+
+      <p>
+        📧 {{ user.email }}
+      </p>
+
+      <p>
+        🔐 {{ user.role }}
+      </p>
+
+      <div class="credits-row">
+
+        <input
+          type="number"
+          [(ngModel)]="user.credits">
+
+        <button
+          (click)="updateCredits(user)">
+
+          Update Credits
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,53 @@
+<div
+  *ngIf="booking"
+  class="ticket-container">
+
+  <div class="ticket-card">
+
+    <h1>
+      🎟 Event Ticket
+    </h1>
+
+    <h2>
+      {{ booking.eventTitle }}
+    </h2>
+
+    <p>
+      📍 {{ booking.venue }}
+    </p>
+
+    <p>
+      🎫 Booking ID:
+      {{ booking.bookingId }}
+    </p>
+
+    <p>
+      🎟 Quantity:
+      {{ booking.quantity }}
+    </p>
+
+    <p>
+      🕒 {{ booking.bookingDate }}
+    </p>
+
+    <div class="valid-badge">
+      ✅ VALID TICKET
+    </div>
+
+  </div>
+
+</div>
+
+<div
+  *ngIf="errorMessage"
+  class="ticket-container">
+
+  <div class="ticket-card">
+
+    <h2>
+      {{ errorMessage }}
+    </h2>
+
+  </div>
+
+</div>

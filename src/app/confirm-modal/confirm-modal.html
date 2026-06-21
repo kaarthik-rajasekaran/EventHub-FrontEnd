@@ -1,0 +1,37 @@
+<div
+  *ngIf="confirm.visible()"
+  class="modal-overlay">
+
+  <div class="modal-card">
+
+    <h2>
+      {{ confirm.title() }}
+    </h2>
+
+    <p>
+      {{ confirm.message() }}
+    </p>
+
+    <div class="modal-actions">
+
+      <button
+        class="cancel-btn"
+        (click)="confirm.close()">
+
+        Cancel
+
+      </button>
+
+      <button
+        class="confirm-btn"
+        (click)="confirm.confirm()">
+
+        Confirm
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

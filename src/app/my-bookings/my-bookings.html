@@ -1,0 +1,108 @@
+<h1 class="page-title">
+  🎟 My Bookings
+</h1>
+
+<div
+  *ngIf="pageLoading"
+  class="loading-container">
+
+  <div class="spinner"></div>
+
+  <h2>
+    Loading your bookings...
+  </h2>
+
+</div>
+
+<div
+  *ngIf="!pageLoading && bookings.length === 0"
+  class="empty-state">
+
+  <div class="empty-icon">
+    🎫
+  </div>
+
+  <h2>
+    No bookings yet
+  </h2>
+
+  <p>
+    You haven't booked any events yet.
+    Explore events and reserve your first ticket.
+  </p>
+
+  <button
+    class="explore-btn"
+    (click)="goToEvents()">
+
+    Explore Events
+
+  </button>
+
+</div>
+
+<div
+  *ngIf="!pageLoading && bookings.length > 0"
+  class="events-container">
+
+  <div
+    class="event-card"
+    *ngFor="let booking of bookings">
+
+    <div class="booking-badge">
+      ACTIVE
+    </div>
+
+    <h3>
+      {{ booking.eventTitle }}
+    </h3>
+
+    <p>
+      📍 {{ booking.venue }}
+    </p>
+
+    <p>
+      🎟 Quantity:
+      {{ booking.quantity }}
+    </p>
+
+    <p>
+      🕒 {{ booking.bookingDate }}
+    </p>
+
+    <p>
+      🎫 Booking ID:
+      #{{ booking.bookingId }}
+    </p>
+
+    <div
+      [id]="'qr-' + booking.bookingId"
+      class="qr-container">
+
+      <qrcode
+        [qrdata]="getQrData(booking)"
+        [width]="180"
+        [errorCorrectionLevel]="'M'">
+      </qrcode>
+
+    </div>
+
+    <button
+      class="download-btn"
+      (click)="downloadPdf(booking)">
+
+      Download PDF
+
+    </button>
+
+    <button
+      class="cancel-btn"
+      (click)="cancelBooking(booking.bookingId)">
+
+      Cancel Booking
+
+    </button>
+
+  </div>
+
+</div>

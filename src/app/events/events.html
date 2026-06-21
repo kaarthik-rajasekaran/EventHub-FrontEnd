@@ -1,0 +1,139 @@
+<div
+  *ngIf="loading"
+  class="loading-container">
+
+  <div class="spinner"></div>
+
+  <h2>
+    Loading Events...
+  </h2>
+
+</div>
+
+<div *ngIf="!loading">
+
+  <div class="hero-section">
+
+    <h1>
+      Discover Amazing Events
+    </h1>
+
+    <p>
+      Book tickets for conferences, concerts, festivals and more.
+    </p>
+
+  </div>
+
+  <div class="search-section">
+
+    <input
+      type="text"
+      placeholder="🔍 Search by title or venue..."
+      [(ngModel)]="searchText"
+      (input)="searchEvents()">
+
+  </div>
+
+  <div
+    *ngIf="filteredEvents.length === 0"
+    class="empty-state">
+
+    <h2>
+      🎭 No Events Found
+    </h2>
+
+    <p>
+      Try searching for something else.
+    </p>
+
+  </div>
+
+  <div class="events-container">
+
+    <div
+      class="event-card"
+      *ngFor="let event of filteredEvents">
+
+      <div
+        *ngIf="event.availableTickets === 0"
+        class="status-badge sold">
+
+        SOLD OUT
+
+      </div>
+
+      <div
+        *ngIf="
+          event.availableTickets > 0 &&
+          event.availableTickets <= 10
+        "
+        class="status-badge low">
+
+        Only {{ event.availableTickets }} Left
+
+      </div>
+
+      <img
+        *ngIf="event.imageUrl"
+        [src]="event.imageUrl"
+        alt="Event Image"
+        class="event-image">
+
+      <div class="event-content">
+
+        <h3>
+          {{ event.title }}
+        </h3>
+
+        <p>
+          {{ event.description }}
+        </p>
+
+        <p>
+          📍 {{ event.venue }}
+        </p>
+
+        <p>
+          📅 {{ event.eventDate }}
+        </p>
+
+        <p class="price">
+          💰 {{ event.price }} Credits
+        </p>
+
+        <p>
+          🎟 {{ event.availableTickets }} tickets left
+        </p>
+
+        <a
+          class="details-link"
+          [routerLink]="['/events', event.id]">
+
+          View Details
+
+        </a>
+
+        <button
+          [disabled]="
+            bookingEventId === event.id ||
+            event.availableTickets === 0
+          "
+          (click)="bookTicket(event.id)">
+
+          {{
+            event.availableTickets === 0
+              ? 'Sold Out'
+              : bookingEventId === event.id
+                ? 'Booking...'
+                : 'Book Now'
+          }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

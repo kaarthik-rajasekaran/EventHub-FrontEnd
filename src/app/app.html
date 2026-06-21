@@ -1,0 +1,102 @@
+<div class="navbar">
+
+  <a
+    class="logo"
+    routerLink="/">
+
+    🎟 EventHub
+
+  </a>
+
+  <div class="nav-links">
+
+    <a
+      *ngIf="isLoggedIn"
+      routerLink="/events">
+      Events
+    </a>
+
+    <a
+      *ngIf="isLoggedIn"
+      routerLink="/my-bookings">
+      My Bookings
+    </a>
+
+    <a
+      *ngIf="isLoggedIn"
+      routerLink="/profile">
+      Profile
+    </a>
+
+    <a
+      *ngIf="isAdmin"
+      routerLink="/admin">
+      Admin
+    </a>
+
+    <a
+      *ngIf="!isLoggedIn"
+      routerLink="/login">
+      Login
+    </a>
+
+    <a
+      *ngIf="!isLoggedIn"
+      routerLink="/register">
+      Register
+    </a>
+
+    <span
+      *ngIf="isLoggedIn"
+      class="user-email">
+
+      💰 {{ userState.credits() }} Credits
+
+    </span>
+
+    <span
+      *ngIf="isLoggedIn"
+      class="user-email">
+
+      👤 {{ email }}
+
+    </span>
+
+    <button
+      *ngIf="isLoggedIn"
+      (click)="logout()">
+
+      Logout
+
+    </button>
+
+  </div>
+
+</div>
+
+<app-confirm-modal></app-confirm-modal>
+
+<div
+  class="toast"
+  *ngIf="toast.visible()"
+  [class.toast-closing]="toast.closing()">
+
+  {{ toast.message() }}
+
+</div>
+
+<div class="page-content">
+  <router-outlet></router-outlet>
+</div>
+
+<footer class="footer">
+
+  <p>
+    © 2026 EventHub-All Rights Reserved
+  </p>
+
+  <p>
+    Owned by Goindhan from Goindhambakkam :)
+  </p>
+
+</footer>

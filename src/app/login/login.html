@@ -1,0 +1,78 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <div class="brand-icon">
+      🎟
+    </div>
+
+    <h1>
+      EventHub
+    </h1>
+
+    <h3>
+      Welcome Back
+    </h3>
+
+    <p class="subtitle">
+      Sign in to manage your events and bookings
+    </p>
+
+    <form (ngSubmit)="login()">
+
+      <div class="input-group">
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          placeholder="Enter your email"
+          [(ngModel)]="email"
+          name="email">
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          placeholder="Enter your password"
+          [(ngModel)]="password"
+          name="password">
+
+      </div>
+
+      <div class="forgot-section">
+
+        <a routerLink="/forgot-password">
+          Forgot Password?
+        </a>
+
+      </div>
+
+      <button
+        type="submit"
+        class="login-btn"
+        [disabled]="loading">
+
+        {{ loading ? 'Signing In...' : 'Login' }}
+
+      </button>
+
+    </form>
+
+    <div class="bottom-link">
+
+      Don't have an account?
+
+      <a routerLink="/register">
+        Create Account
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

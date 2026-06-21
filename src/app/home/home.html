@@ -1,0 +1,136 @@
+<div class="hero">
+
+  <div class="hero-overlay">
+
+    <div class="hero-content">
+
+      <span class="badge">
+        🎟 Premium Event Booking Platform
+      </span>
+
+      <h1>
+        Discover Extraordinary Events
+      </h1>
+
+      <p>
+        Concerts, conferences, workshops, festivals and unforgettable experiences —
+        all in one place.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a
+          routerLink="/events"
+          class="primary-btn">
+
+          Explore Events
+
+        </a>
+
+        <a
+          *ngIf="!isLoggedIn"
+          routerLink="/register"
+          class="secondary-btn">
+
+          Create Account
+
+        </a>
+
+        <a
+          *ngIf="isLoggedIn"
+          routerLink="/my-bookings"
+          class="secondary-btn">
+
+          My Bookings
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<section class="stats-section">
+
+  <div class="stat-box">
+    <h2>{{ stats.events }}</h2>
+    <p>Events</p>
+  </div>
+
+  <div class="stat-box">
+    <h2>{{ stats.bookings }}</h2>
+    <p>Bookings</p>
+  </div>
+
+  <div class="stat-box">
+    <h2>{{ stats.users }}</h2>
+    <p>Users</p>
+  </div>
+
+  <div class="stat-box">
+    <h2>{{ stats.ticketsSold }}</h2>
+    <p>Tickets Sold</p>
+  </div>
+
+</section>
+
+<h2 class="section-title">
+  Why Choose EventHub?
+</h2>
+
+<div class="features-section">
+
+  <div class="feature-card">
+
+    <h3>🎟 Easy Booking</h3>
+
+    <p>
+      Book tickets in seconds with a streamlined experience.
+    </p>
+
+  </div>
+
+  <div class="feature-card">
+
+    <h3>⚡ Fast & Secure</h3>
+
+    <p>
+      JWT-secured authentication and protected bookings.
+    </p>
+
+  </div>
+
+  <div class="feature-card">
+
+    <h3>📅 Event Management</h3>
+
+    <p>
+      Powerful tools for creating and managing events.
+    </p>
+
+  </div>
+
+</div>
+
+<h2 class="section-title">
+  Featured Experiences
+</h2>
+
+<div class="featured-events">
+
+  <div class="featured-card">
+    🎵 Live Concerts
+  </div>
+
+  <div class="featured-card">
+    💻 Tech Conferences
+  </div>
+
+  <div class="featured-card">
+    🎭 Cultural Festivals
+  </div>
+
+</div>

@@ -1,0 +1,104 @@
+<div
+  *ngIf="pageLoading"
+  class="loading-container">
+
+  <div class="spinner"></div>
+
+  <h2>
+    Loading Event...
+  </h2>
+
+</div>
+
+<div
+  *ngIf="!pageLoading && event"
+  class="details-container">
+
+  <img
+    *ngIf="event.imageUrl"
+    [src]="event.imageUrl"
+    alt="Event Image"
+    class="details-image">
+
+  <div class="details-card">
+
+    <h1>
+      {{ event.title }}
+    </h1>
+
+    <p>
+      {{ event.description }}
+    </p>
+
+    <p>
+      📍 {{ event.venue }}
+    </p>
+
+    <p>
+      📅 {{ event.eventDate }}
+    </p>
+
+    <p>
+      💰 Price:
+      {{ event.price }} Credits
+    </p>
+
+    <p>
+      👥 Capacity:
+      {{ event.capacity }}
+    </p>
+
+    <p>
+      🎟 Remaining:
+      {{ event.availableTickets }}
+    </p>
+
+    <div
+      style="
+        margin: 20px 0;
+      ">
+
+      <label>
+        Tickets:
+      </label>
+
+      <input
+        type="number"
+        min="1"
+        [max]="event.availableTickets"
+        [(ngModel)]="quantity"
+        style="
+          margin-left:10px;
+          padding:8px;
+          width:80px;
+        ">
+    </div>
+
+    <p
+      *ngIf="quantity > 0"
+      style="
+        font-weight:bold;
+        margin-bottom:20px;
+      ">
+
+      Total Cost:
+      {{ event.price * quantity }}
+      Credits
+
+    </p>
+
+    <button
+      [disabled]="loading"
+      (click)="bookTicket()">
+
+      {{
+        loading
+          ? 'Booking...'
+          : 'Book Ticket'
+      }}
+
+    </button>
+
+  </div>
+
+</div>

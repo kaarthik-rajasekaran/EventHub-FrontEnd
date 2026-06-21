@@ -1,0 +1,79 @@
+<div class="register-container">
+
+  <div class="register-card">
+
+    <div class="brand-icon">
+      🎟
+    </div>
+
+    <h1>
+      EventHub
+    </h1>
+
+    <h3>
+      Create Account
+    </h3>
+
+    <p class="subtitle">
+      Join EventHub and start booking amazing events
+    </p>
+
+    <div class="input-group">
+
+      <label>Name</label>
+
+      <input
+        type="text"
+        placeholder="Enter your name"
+        [(ngModel)]="name">
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Email</label>
+
+      <input
+        type="email"
+        placeholder="Enter your email"
+        [(ngModel)]="email">
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Password</label>
+
+      <input
+        type="password"
+        placeholder="Enter your password"
+        [(ngModel)]="password">
+
+    </div>
+
+    <button
+      class="register-btn"
+      [disabled]="loading"
+      (click)="register()">
+
+      {{
+        loading
+          ? 'Creating Account...'
+          : 'Create Account'
+      }}
+
+    </button>
+
+    <div class="bottom-link">
+
+      Already have an account?
+
+      <a routerLink="/login">
+        Login
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
