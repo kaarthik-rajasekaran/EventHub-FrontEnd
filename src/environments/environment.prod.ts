@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
 
-  apiUrl: 'https://YOUR-BACKEND-URL.onrender.com',
+  apiUrl: 'https://eventhub-production-34de.up.railway.app',
 };
